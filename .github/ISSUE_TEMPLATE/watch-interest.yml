@@ -1,0 +1,55 @@
+name: Watch service interest
+description: Tell us if you'd use a service that watches your dependencies for fixed-but-unreleased advisories.
+title: "[watch] interest"
+labels: ["watch-interest"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The idea: when an advisory affects one of your dependencies and the fix is merged but not released, you get a sourced stop-gap note within a day. Nothing is for sale yet and nothing is charged.
+
+        This issue is public: please don't paste dependency lists, contact details, company names or anything else about your environment. We reply only in this issue.
+  - type: dropdown
+    id: size
+    attributes:
+      label: Roughly how many Python dependencies do you run in production?
+      options:
+        - Under 50
+        - 50 to 200
+        - Over 200
+    validations:
+      required: true
+  - type: dropdown
+    id: today
+    attributes:
+      label: What do you use today for dependency advisories?
+      multiple: true
+      options:
+        - Dependabot or GitHub alerts
+        - Renovate
+        - pip-audit or OSV-Scanner
+        - A commercial scanner
+        - Nothing yet
+  - type: dropdown
+    id: price
+    attributes:
+      label: What would you pay per month for this?
+      description: Nothing is charged.
+      options:
+        - I would not pay
+        - Up to $19
+        - $20 to $49
+        - $50 to $199
+        - $200 or more
+    validations:
+      required: true
+  - type: dropdown
+    id: buy
+    attributes:
+      label: If it were available today at that price, would you sign up?
+      options:
+        - Yes, I'd sign up now
+        - Likely, but I'd need approval from someone
+        - Not now
+    validations:
+      required: true

@@ -1,0 +1,66 @@
+name: Request a note
+description: Ask for a stop-gap note on a published advisory that affects you.
+title: "[request] <package> <advisory id>"
+labels: ["request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Published advisories only (a GHSA or CVE id). This issue is public: please don't post contact details, company names, hostnames, internal versions or anything else about your environment. We reply only in this issue.
+  - type: input
+    id: advisory
+    attributes:
+      label: Advisory id and package
+      placeholder: GHSA-xxxx-xxxx-xxxx in somepackage
+    validations:
+      required: true
+  - type: checkboxes
+    id: deliverables
+    attributes:
+      label: What would help you most?
+      options:
+        - label: A config or code stop-gap I can apply before a fixed release
+        - label: A way to check whether my setup is affected
+        - label: A test to confirm the stop-gap works
+        - label: Upgrade notes for when the fixed release ships
+  - type: dropdown
+    id: urgency
+    attributes:
+      label: How soon do you need it?
+      options:
+        - Within 24 hours
+        - This week
+        - No rush
+    validations:
+      required: true
+  - type: dropdown
+    id: price
+    attributes:
+      label: If this were a paid service, what would you pay for one note delivered within 24 hours?
+      description: Nothing is for sale yet and nothing is charged.
+      options:
+        - I would not pay
+        - Up to $29
+        - $30 to $99
+        - $100 or more
+    validations:
+      required: true
+  - type: dropdown
+    id: buy
+    attributes:
+      label: If it were available today at the price you picked, would you buy it?
+      options:
+        - Yes, I'd buy now
+        - Likely, but I'd need approval from someone
+        - Not now
+    validations:
+      required: true
+  - type: dropdown
+    id: payer
+    attributes:
+      label: Who would pay?
+      options:
+        - Me personally
+        - My team's budget
+        - It would need procurement
+        - Nobody, I only want the free note
