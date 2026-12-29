@@ -4,9 +4,9 @@ Short, sourced notes for operators of Python packages whose security fix is **me
 
 Each note says who is affected, why, what you can change today without a patched release, what that costs, and how to verify. Every claim links to the public advisory, the fix commit or the released source code. Notes contain no reproduction steps and no new vulnerability information.
 
-| Package | Advisory | Severity | Fixed release on PyPI (2026-12-16) | Note |
+| Package | Advisory | Severity | Fixed release on PyPI (checked 2026-12-29) | Note |
 |---|---|---|---|---|
-| PyTables (`tables`), also via `pandas.read_hdf` | CVE-2026-134019 / GHSA-3r7g-mq96-7hhc | Critical | No (latest 3.11.1) | [pytables-GHSA-3r7g-mq96-7hhc.md](notes/pytables-GHSA-3r7g-mq96-7hhc.md) |
+| PyTables (`tables`), also via `pandas.read_hdf` | CVE-2026-134019 / GHSA-3r7g-mq96-7hhc | Critical | 3.12.0 (2026-12-28) lets you turn unpickling off, but it stays on by default | [pytables-GHSA-3r7g-mq96-7hhc.md](notes/pytables-GHSA-3r7g-mq96-7hhc.md) |
 | django-cms (multi-site, `CMS_PERMISSION=True`) | GHSA-m7hp-ffpv-6jhv | Moderate | No: advisory names 5.2.0, latest on PyPI is 5.1.3 | [django-cms-GHSA-m7hp-ffpv-6jhv.md](notes/django-cms-GHSA-m7hp-ffpv-6jhv.md) |
 
 Notes are dated. A release can ship after a note was written, so check PyPI before acting.
